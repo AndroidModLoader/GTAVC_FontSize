@@ -77,9 +77,9 @@ void LoadFontValues()
     CloseFile(file);
 }
 
-DECL_HOOKb(GameInit, const char* s)
+DECL_HOOKb(GameInit)
 {
-    if(!GameInit(s)) return false;
+    if(!GameInit()) return false;
     LoadFontValues();
     return true;
 }
@@ -89,7 +89,7 @@ extern "C" void OnAllModsLoaded()
     void* hGTAVC = aml->GetLibHandle("libGTAVC.so");
     if(!hGTAVC) return;
 
-    HOOK(GameInit, aml->GetSym(hGTAVC, "_ZN5CGame10InitialiseEPKc"));
+    HOOK(GameInit, aml->GetSym(hGTAVC, "_ZN5CGame21InitialiseOnceAfterRWEv"));
 
     SET_TO(SetDir, aml->GetSym(hGTAVC, "_ZN8CFileMgr6SetDirEPKc"));
     SET_TO(OpenFile, aml->GetSym(hGTAVC, "_ZN8CFileMgr8OpenFileEPKcS1_"));
